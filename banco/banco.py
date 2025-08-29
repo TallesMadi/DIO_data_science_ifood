@@ -8,14 +8,16 @@ def loot(val: float, balance: int| float) -> float:
 
 count = 0
 while True:
-    balance = 0
-    print('Depositar [1]\nSacar [2]\nSair [3]')
+    val_balance = 0
+    print('Extrato [0]\nDepositar [1]\nSacar [2]\nSair [3]')
     answer = input('Escolha uma opção: ')
-    if answer == '1':
+    if answer == '0':
+        print(f'R${val_balance}')
+    elif answer == '1':
         try:
             val = float(input('Digite o valor de deposito: '))
-            balance = deposit(val, balance)
-            print(f'Saldo: R${balance}')
+            val_balance = deposit(val, val_balance)
+            print(f'Saldo: R${val_balance}')
         except:
             print('Digite um valor numérico!')
     elif answer == '2':
@@ -25,8 +27,8 @@ while True:
                 print('Você excedeu o limite de saque ou passou da quantidade diária de saques no dia.')
             else:
                 count += 1
-                balance = deposit(val, balance)
-                print(f'Saldo: R${balance}')
+                val_balance = deposit(val, val_balance)
+                print(f'Saldo: R${val_balance}')
         except:
             print('Digite um valor numérico!')
     elif answer == '3':
